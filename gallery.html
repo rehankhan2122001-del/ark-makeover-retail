@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href="frame8.png">
+<title>ARK Makeover — Gallery</title>
+<style>
+    :root{
+      --max:1100px;
+      --muted:#6b7280;
+      --accent:#d4a373;
+      --dark:#111;
+      --bg:#fafafa;
+      --card:#fff;
+      --text:#111;
+      --card-radius:14px;
+      --shadow:0 6px 20px rgba(0,0,0,0.08);
+    }
+
+    body.dark{
+      --bg:#111;
+      --card:#1b1b1b;
+      --text:#f3f3f3;
+      --muted:#9ca3af;
+      --shadow:0 6px 20px rgba(255,255,255,0.05);
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:Inter, system-ui, 'Segoe UI', Roboto, Arial;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.6;
+      transition:background .3s,color .3s;
+    }
+    .wrap{max-width:var(--max);margin:0 auto;padding:24px}
+
+    /* Header */
+    header{
+      display:flex;align-items:center;justify-content:space-between;
+      flex-wrap:wrap;padding:16px 0;
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    header img{height:48px}
+    header h1{font-family:Georgia,serif;font-size:22px;color:var(--text)}
+    nav{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
+    nav a{
+      text-decoration:none;color:var(--text);
+      font-weight:500;transition:.2s
+    }
+    nav a:hover{color:var(--accent)}
+    .cta{
+      background:var(--dark);color:#fff;
+      padding:8px 16px;border-radius:8px;
+      text-decoration:none;transition:.2s
+    }
+    .cta:hover{background:var(--accent);color:#fff}
+
+    /* Toggle Button */
+    .toggle-btn{
+      background:none;border:1px solid var(--muted);
+      color:var(--text);border-radius:8px;padding:8px 14px;
+      cursor:pointer;transition:.2s;font-size:14px
+    }
+    .toggle-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+    /* Hero */
+    .hero{
+      display:grid;grid-template-columns:1fr 1fr;
+      gap:24px;margin:32px 0;align-items:center
+    }
+    .hero-img img{
+      width:100%;border-radius:var(--card-radius);
+      box-shadow:var(--shadow);object-fit:cover;height:80vh;
+    }
+    .hero-text h2{
+      font-family:Georgia,serif;font-size:30px;margin-bottom:10px
+    }
+    .hero-text p{color:var(--muted)}
+
+    /* Controls */
+    .controls{
+      display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:24px 0
+    }
+    .filter-btn{
+      padding:8px 14px;border-radius:8px;border:1px solid #e5e7eb;
+      background:var(--card);cursor:pointer;font-size:14px;transition:.2s
+    }
+    .filter-btn:hover{border-color:var(--accent);color:var(--accent)}
+    .filter-btn.active{background:var(--dark);color:#fff;border-color:var(--dark)}
+    .search{margin-left:auto}
+    .search input{
+      padding:8px 12px;border-radius:8px;border:1px solid #ddd;min-width:200px;
+      background:var(--card);color:var(--text);
+      transition:.3s;
+    }
+
+    /* Gallery */
+    .gallery-grid{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px
+    }
+    .card{
+      background:var(--card);border-radius:var(--card-radius);
+      overflow:hidden;box-shadow:var(--shadow);
+      transition:.2s;cursor:pointer
+    }
+    .card:hover{
+      transform:translateY(-4px);
+      box-shadow:0 10px 24px rgba(0,0,0,0.1)
+    }
+    .card img{width:100%;height:220px;object-fit:cover}
+    .card .meta{padding:14px}
+    .meta h4{margin-bottom:6px;font-size:16px}
+    .meta p{color:var(--muted);font-size:14px}
+
+    /* Lightbox */
+    .lightbox{
+      position:fixed;inset:0;background:rgba(0,0,0,0.8);
+      display:flex;align-items:center;justify-content:center;
+      padding:20px;z-index:50;visibility:hidden;opacity:0;transition:.25s
+    }
+    .lightbox.show{visibility:visible;opacity:1}
+    .lightbox-content{
+      max-width:1100px;width:100%;background:var(--card);
+      border-radius:var(--card-radius);display:grid;
+      grid-template-columns:1fr 300px;gap:20px;overflow:hidden
+    }
+    .lightbox-main{display:flex;align-items:center;justify-content:center;background:#000}
+    .lightbox-main img{max-width:100%;max-height:80vh;object-fit:contain}
+    .lightbox-side{padding:20px;overflow:auto}
+    .lightbox-side h3{margin-bottom:8px;font-size:20px}
+    .lightbox-side p{color:var(--muted)}
+    .close-btn{
+      position:absolute;top:20px;right:20px;background:#fff;border:none;
+      color:var(--dark);padding:6px 10px;border-radius:6px;cursor:pointer;font-weight:bold
+    }
+    .thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .thumbs img{
+      width:70px;height:54px;object-fit:cover;border-radius:6px;
+      border:2px solid transparent;cursor:pointer
+    }
+    .thumbs img.active{border-color:var(--accent)}
+
+    /* Footer */
+    footer{margin-top:48px;padding:20px;text-align:center;color:var(--muted);font-size:14px}
+
+    @media(max-width:768px){
+      .hero{grid-template-columns:1fr}
+      .hero-img img{height:220px}
+      .lightbox-content{grid-template-columns:1fr}
+    }
+
+.menu {
+  position: relative;  
+}
+
+/* Hamburger button */
+.menu-btn {
+  width: 32px;
+  height: 24px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.menu-btn span {
+  height: 3px;
+  width: 100%;
+  background: var(--text);
+  border-radius: 2px;
+}
+
+/* Dropdown */
+.menu-dropdown {
+  position: absolute;
+  right: 0;
+  top: 42px;
+  background: var(--card);
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+  display: none;
+  flex-direction: column;
+  min-width: 160px;
+  overflow: hidden;
+  z-index: 100;
+}
+
+.menu-dropdown a {
+  padding: 12px 14px;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.menu-dropdown a:hover {
+  background: #f2f2f2;
+}
+
+/* ✅ OPEN MENU */
+#menu-toggle:checked + .menu-btn + .menu-dropdown {
+  display: flex;
+  transition: 2s;
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <img src="ARKfinallogo.png" alt="ARK logo">
+    </div>
+<nav class="menu">
+  <input type="checkbox" id="menu-toggle" hidden>
+
+  <label for="menu-toggle" class="menu-btn" aria-label="Open menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </label>
+
+  <div class="menu-dropdown">
+    <a href="index.html"><strong>Home</strong></a>
+    <a href="services.html"><strong>BOOK NOW</strong></a>
+    <a href="gallery.html"><strong>Gallery</strong></a>
+    <a href="aboutus.html"><strong>About</strong></a>
+    <a href="product.html"><strong>Products</strong></a>
+  </div>
+</nav>
+
+  </header>
+
+  <section class="hero">
+    <div class="hero-img">
+      <img src="7.jpeg"  alt="Hero salon image">
+    </div>
+    <div class="hero-text">
+      <h2>Our Work Speaks Elegance</h2>
+      <p>From stunning hairstyles to glamorous makeovers, explore our curated gallery of transformations crafted with care and artistry.</p>
+    </div>
+  </section>
+
+  <section class="controls">
+    <div class="search">
+      <input id="searchInput" placeholder="Search gallery..." />
+    </div>
+  </section>
+
+  <section id="gallery" class="gallery-grid">
+    <article class="card">
+      <img src="2.jpeg" alt="Textured Crop">
+      <div class="meta">
+      </div>
+    </article>
+    <article class="card" >
+      <img src="1.jpeg" alt="Soft Bridal Makeup">
+      <div class="meta">
+      </div>
+    </article>
+    <article class="card">
+      <img src="3.jpeg" alt="Aromatherapy Spa">
+      <div class="meta">
+      </div>
+    </article>
+    <article class="card">
+      <img src="4.jpeg" alt="Vivid Balayage">
+      <div class="meta">
+      </div>
+    </article>
+    <article class="card">
+      <img src="5.jpeg" alt="Sculpted Gel Nails">
+      <div class="meta">
+      </div>
+    </article>
+    <article class="card">
+      <img src="6.jpeg" alt="Editorial Glam">
+      <div class="meta">
+      </div>
+    </article>
+  </section>
+</div>
+<footer style="background: #000; color: #fff; padding: 60px 20px 30px 20px; font-family: 'Inter', sans-serif; border-top: 1px solid #222;">
+  <div style="max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px;">
+    
+    <div style="text-align: left;">
+      <div style="background: #000000; padding: 12px; display: inline-block; margin-bottom: 20px; box-shadow: 0 4px 15px rgb(0, 0, 0);">
+        <img src="ARK.png" width="130" alt="ARK Makeover Salon Logo">
+      </div>
+      <p style="color: #999; line-height: 1.6; font-size: 14px; max-width: 300px;">
+        ARK Makeover: South Delhi's premier destination for luxury beauty. Excellence in Hydra Facials and Bridal artistry for 9+ years.
+      </p>
+    </div>
+
+    <div style="text-align: left;">
+      <h4 style="color: #fff; font-size: 18px; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px;">Quick Links</h4>
+      <nav style="display: flex; flex-direction: column; gap: 12px;">
+        <a href="index.html" style="color: #999; text-decoration: none; font-size: 14px; transition: 0.3s;">Home</a>
+        <a href="services.html" style="color: #999; text-decoration: none; font-size: 14px; transition: 0.3s;">Services & Pricing</a>
+        <a href="gallery.html" style="color: #999; text-decoration: none; font-size: 14px; transition: 0.3s;">Our Work Gallery</a>
+        <a href="aboutus.html" style="color: #999; text-decoration: none; font-size: 14px; transition: 0.3s;">About Us</a>
+        <a href="contactus.html" style="color: #999; text-decoration: none; font-size: 14px; transition: 0.3s;">Contact Us</a>
+      </nav>
+    </div>
+
+    <div style="text-align: left;">
+      <h4 style="color: #fff; font-size: 18px; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px;">Visit Our Studios</h4>
+      <div style="display: flex; flex-direction: column; gap: 15px; color: #999; font-size: 14px;">
+        <p>📍 <strong>Sangam Vihar:</strong> Bandh Road, New Delhi 110062</p>
+        <p>📍 <strong>Tigri:</strong> Tigri T-Point, New Delhi 110062</p>
+        <p>📞 <strong>Book:</strong> +91 8882752567</p>
+        <p>✉️ <strong>Email:</strong> info@arkmakeover.com</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="max-width: 1100px; margin: 50px auto 0; padding-top: 25px; border-top: 1px solid #222; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px;">
+    <div style="display: flex; gap: 20px;">
+      <a href="https://www.instagram.com/a.r.k_makeover?igsh=dm5oZDdjY3poaTJs" style="color: #fff; text-decoration: none; font-size: 14px;">📸 Instagram</a>
+    </div>
+    <p style="color: #555; font-size: 12px; margin: 0;">
+      © 2026 ARK Makeover Salon | Best Unisex Salon in Sangam Vihar & Tigri | All Rights Reserved.
+    </p>
+  </div>
+</footer>
+
+
+
+<script>
+  // Gallery Filter Logic
+  const filterBtns=document.querySelectorAll('.filter-btn');
+  const cards=[...document.querySelectorAll('.gallery-grid .card')];
+  const searchInput=document.getElementById('searchInput');
+
+  filterBtns.forEach(btn=>btn.addEventListener('click',()=>{
+    filterBtns.forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    applyFilter(btn.dataset.filter,searchInput.value.trim().toLowerCase());
+  }));
+  searchInput.addEventListener('input',e=>{
+    const f=document.querySelector('.filter-btn.active').dataset.filter;
+    applyFilter(f,e.target.value.trim().toLowerCase());
+  });
+
+  function applyFilter(filter,q){
+    cards.forEach(card=>{
+      const tags=(card.dataset.tags||'').toLowerCase();
+      const title=(card.dataset.title||'').toLowerCase();
+      const matchFilter=(filter==='*')||tags.includes(filter);
+      const matchQuery=!q||tags.includes(q)||title.includes(q);
+      card.style.display=(matchFilter&&matchQuery)?'':'none';
+    });
+  }
+
+  // Lightbox logic
+  const lightbox=document.getElementById('lightbox');
+  const lbImg=lightbox.querySelector('.lightbox-main img');
+  const lbTitle=document.getElementById('lbTitle');
+  const lbTags=document.getElementById('lbTags');
+  const lbThumbs=document.getElementById('lbThumbs');
+  const closeLight=document.getElementById('closeLight');
+
+  cards.forEach((card,i)=>card.addEventListener('click',()=>openLightbox(i)));
+
+  function openLightbox(index){
+    const visible=cards.filter(c=>c.style.display!=='none');
+    const card=visible[index]||cards[index];
+    lbImg.src=card.querySelector('img').src;
+    lbTitle.textContent=card.dataset.title;
+    lbTags.textContent=(card.dataset.tags||'').split(',').join(' • ');
+    lbThumbs.innerHTML='';
+    visible.forEach((c,i)=>{
+      const img=document.createElement('img');
+      img.src=c.querySelector('img').src;
+      if(i===index) img.classList.add('active');
+      img.addEventListener('click',()=>{
+        lbImg.src=img.src;
+        lbThumbs.querySelectorAll('img').forEach(t=>t.classList.remove('active'));
+        img.classList.add('active');
+      });
+      lbThumbs.appendChild(img);
+    });
+    lightbox.classList.add('show');
+  }
+
+  closeLight.addEventListener('click',()=>lightbox.classList.remove('show'));
+  lightbox.addEventListener('click',e=>{if(e.target===lightbox) lightbox.classList.remove('show')});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape') lightbox.classList.remove('show')});
+
+  // 🌙 Dark Mode Toggle
+  const toggleBtn=document.getElementById('toggleTheme');
+  const currentTheme=localStorage.getItem('theme');
+  if(currentTheme==='dark'){
+    document.body.classList.add('dark');
+    toggleBtn.textContent='☀️ Light';
+  }
+
+  toggleBtn.addEventListener('click',()=>{
+    document.body.classList.toggle('dark');
+    const isDark=document.body.classList.contains('dark');
+    toggleBtn.textContent=isDark?'☀️ Light':'🌙 Dark';
+    localStorage.setItem('theme',isDark?'dark':'light');
+  });
+
+</script>
+</body>
+</html>

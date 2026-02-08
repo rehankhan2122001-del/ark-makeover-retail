@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | A.R.K Refined Retail</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="product/icon.png">
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+    <style>
+        :root { --accent: #c89b63; --accent-hover: #b08552; --dark: #111; --bg: #f9f9f9; --border: #e8e8e8; }
+        body { font-family: 'Inter', sans-serif; margin: 0; background: var(--bg); color: var(--dark); padding-bottom: 50px; line-height: 1.6; }
+        
+        .nav { background: #fff; padding: 15px 20px; text-align: center; border-bottom: 1px solid var(--border); display: flex; justify-content: center; align-items: center; position: sticky; top: 0; z-index: 100; }
+        .nav-logo { height: 45px; width: auto; object-fit: contain; transition: transform 0.3s ease; }
+        .nav-logo:hover { transform: scale(1.05); }
+
+        .container { max-width: 800px; margin: 40px auto; padding: 0 20px; }
+        .section-box { background: #fff; border-radius: 16px; padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.03); margin-bottom: 30px; border: 1px solid var(--border); }
+        
+        h2 { font-size: 22px; margin-bottom: 25px; border-bottom: 3px solid var(--accent); display: inline-block; letter-spacing: -0.5px; }
+        
+        .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid #f5f5f5; }
+        .cart-item:last-of-type { border-bottom: none; }
+        
+        .qty-controls { margin-top: 8px; display: flex; align-items: center; gap: 12px; }
+        .qty-btn { width: 32px; height: 32px; border: 1px solid var(--border); background: #fff; cursor: pointer; border-radius: 8px; transition: all 0.2s; font-size: 18px; display: flex; align-items: center; justify-content: center; }
+        .qty-btn:hover { background: var(--accent); color: white; border-color: var(--accent); }
+
+        .total-row { display: flex; justify-content: space-between; margin-top: 25px; padding-top: 20px; border-top: 2px solid var(--border); font-size: 22px; font-weight: 700; color: var(--dark); }
+        .total-amount { color: var(--accent); }
+
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .full { grid-column: span 2; }
+        
+        input, textarea { width: 100%; padding: 14px; border: 1px solid #ddd; border-radius: 10px; box-sizing: border-box; font-family: inherit; transition: border-color 0.3s; font-size: 15px; }
+        input:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(200, 155, 99, 0.1); }
+        
+        .btn-order { width: 100%; background: var(--dark); color: #fff; padding: 20px; border: none; border-radius: 12px; font-size: 18px; font-weight: 700; cursor: pointer; margin-top: 25px; transition: all 0.2s ease-in-out; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .btn-order:hover { background: #333; transform: translateY(-1px); }
+        .btn-order:disabled { background: #ccc; cursor: not-allowed; }
+        
+        .toast-msg { position: fixed; top: -150px; left: 50%; transform: translateX(-50%); background: #d9534f; color: #fff; padding: 15px 35px; border-radius: 12px; z-index: 9999; transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); visibility: hidden; }
+        .toast-msg.show { top: 30px; visibility: visible; }
+
+        #successMsg { display: none; text-align: center; padding: 100px 20px; }
+        .success-logo { max-width: 160px; margin-bottom: 30px; }
+        
+        .btn-return { color: var(--accent); font-weight: bold; text-decoration: none; font-size: 18px; border: 2px solid var(--accent); padding: 12px 30px; border-radius: 10px; display: inline-block; margin-top: 25px; }
+
+        @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } .full { grid-column: span 1; } }
+    </style>
+</head>
+<body>
+
+    <div id="toast" class="toast-msg"><span>⚠️</span> Your cart is empty!</div>
+
+    <nav class="nav">
+        <img src="ARKrr.png" alt="A.R.K Refined Retail" class="nav-logo">
+    </nav>
+
+    <div class="container" id="checkoutContainer">
+        <div class="section-box">
+            <h2>Your Order</h2>
+            <div id="cartDisplay"></div>
+            <div class="total-row">
+                <span>Total Amount</span>
+                <span id="grandTotal" class="total-amount">₹0</span>
+            </div>
+        </div>
+
+        <div class="section-box">
+            <h2>Shipping Information</h2>
+            <form id="orderForm">
+                <div class="form-grid">
+                    <input type="text" id="custName" placeholder="Full Name" class="full" required>
+                    <input type="tel" id="custPhone" placeholder="Mobile Number" required maxlength="10">
+                    <input type="email" id="custEmail" placeholder="Email Address (Optional)">
+                    <textarea id="custAddress" placeholder="Complete Address (House No, Street, Landmark)" class="full" rows="3" required></textarea>
+                    <input type="text" id="custCity" placeholder="City" required>
+                    <input type="text" id="custPin" placeholder="Pincode" required maxlength="6">
+                </div>
+
+                <div class="full" style="margin-top: 25px; border-top: 1px solid #eee; padding-top: 20px;">
+                    <h3 style="font-size: 16px; margin-bottom: 15px; color: var(--dark);">Select Payment Method</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <label style="border: 2px solid var(--accent); padding: 15px; border-radius: 12px; cursor: pointer; display: flex; align-items: center; gap: 10px;" id="labelCod">
+                            <input type="radio" name="paymentMethod" value="Cash on Delivery" checked style="width: auto;" onclick="selectPayment('cod')">
+                            <span style="font-weight: 600; font-size: 14px;">Cash on Delivery</span>
+                        </label>
+                        <label style="border: 2px solid var(--border); padding: 15px; border-radius: 12px; cursor: pointer; display: flex; align-items: center; gap: 10px;" id="labelOnline">
+                            <input type="radio" name="paymentMethod" value="Online Payment" style="width: auto;" onclick="selectPayment('online')">
+                            <span style="font-weight: 600; font-size: 14px;">Pay Online (UPI/Card)</span>
+                        </label>
+                    </div>
+                    <p id="paymentNote" style="font-size: 12px; color: #666; margin-top: 10px;">* Pay via cash or QR code at the time of delivery.</p>
+                </div>
+
+                <button type="submit" class="btn-order" id="submitBtn">Place Order</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="successMsg">
+        <img src="frame8.png" alt="A.R.K Logo" class="success-logo">
+        <h1 style="margin-top: 10px; font-size: 32px;">Order Placed Successfully!</h1>
+        <p style="color: #666; font-size: 18px;">Thank you for shopping with A.R.K Refined Retail.</p>
+        <a href="index.html" class="btn-return">← Return to Shop</a>
+    </div>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script>
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyzwEQeDx7bsfelc5kaW_Er9UZ06Eb4_z9-JgJYPWfIKbmSLG8ywckFbUWbxB90HskpIQ/exec'; 
+    let cart = JSON.parse(localStorage.getItem('ark_cart')) || [];
+
+    function selectPayment(type) {
+        const cod = document.getElementById('labelCod');
+        const online = document.getElementById('labelOnline');
+        const note = document.getElementById('paymentNote');
+        if (type === 'cod') {
+            cod.style.borderColor = 'var(--accent)';
+            online.style.borderColor = 'var(--border)';
+            note.innerText = "* Pay via cash or QR code at the time of delivery.";
+        } else {
+            online.style.borderColor = 'var(--accent)';
+            cod.style.borderColor = 'var(--border)';
+            note.innerText = "* Pay securely via UPI, Card, or Netbanking now.";
+        }
+    }
+
+    function renderCart() {
+        const display = document.getElementById('cartDisplay');
+        const totalText = document.getElementById('grandTotal');
+        if (cart.length === 0) {
+            display.innerHTML = '<div style="text-align:center; padding: 40px; color: #888;">Your cart is empty.</div>';
+            totalText.innerText = "₹0";
+            return;
+        }
+        let subtotal = cart.reduce((s, i) => s + (i.price * i.qty), 0);
+        let delivery = subtotal >= 13000 ? 0 : 549;
+        
+        display.innerHTML = cart.map((item, index) => `
+            <div class="cart-item">
+                <div><strong>${item.name}</strong><br>
+                    <div class="qty-controls">
+                        <button type="button" onclick="changeQty(${index}, -1)" class="qty-btn">−</button>
+                        <span>${item.qty}</span>
+                        <button type="button" onclick="changeQty(${index}, 1)" class="qty-btn">+</button>
+                    </div>
+                </div>
+                <div style="text-align:right;">₹${(item.price * item.qty).toLocaleString('en-IN')}</div>
+            </div>`).join('') + 
+            `<div style="margin-top:10px; font-size:14px; color:#666; border-top:1px dashed #ddd; padding-top:10px;">
+                <div style="display:flex; justify-content:space-between;"><span>Delivery</span><span>${delivery === 0 ? 'FREE' : '₹'+delivery}</span></div>
+            </div>`;
+        totalText.innerText = "₹" + (subtotal + delivery).toLocaleString('en-IN');
+    }
+
+    function changeQty(index, delta) {
+        cart[index].qty += delta;
+        if (cart[index].qty < 1) cart.splice(index, 1);
+        localStorage.setItem('ark_cart', JSON.stringify(cart));
+        renderCart();
+    }
+
+    document.getElementById('orderForm').onsubmit = async function(e) {
+        e.preventDefault();
+        if (cart.length === 0) { showToast("Your cart is empty!"); return; }
+
+        const btn = document.getElementById('submitBtn');
+        const payMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+        const subtotal = cart.reduce((s, i) => s + (i.price * i.qty), 0);
+        const total = subtotal + (subtotal >= 13000 ? 0 : 549);
+
+        const orderData = {
+            name: document.getElementById('custName').value,
+            phone: document.getElementById('custPhone').value,
+            email: document.getElementById('custEmail').value,
+            address: document.getElementById('custAddress').value,
+            city: document.getElementById('custCity').value,
+            pincode: document.getElementById('custPin').value,
+            items: cart.map(i => `${i.name} (x${i.qty})`).join(', '),
+            total: total
+        };
+
+        if (payMethod === 'Online Payment') {
+            btn.disabled = true;
+            btn.innerText = "Connecting to Secure Gateway...";
+            try {
+                const response = await fetch('/.netlify/functions/create-order', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    // FIX: Convert to Paise for Razorpay
+                    body: JSON.stringify({ amount: total * 100 }) 
+                });
+                const order = await response.json();
+                const options = {
+                    "key": "rzp_live_SDIuJG0YAfeH8b",
+                    "amount": order.amount,
+                    "currency": "INR",
+                    "name": "A.R.K Refined Retail",
+                    "order_id": order.id,
+                    "handler": function (res) {
+                        finalizeOrder({...orderData, payment: "PAID: " + res.razorpay_payment_id});
+                    },
+                    "prefill": { "name": orderData.name, "contact": orderData.phone },
+                    "theme": { "color": "#c89b63" },
+                    "modal": { "ondismiss": function(){ btn.disabled = false; btn.innerText = "Place Order"; } }
+                };
+                const rzp = new window.Razorpay(options);
+                rzp.open();
+            } catch (err) {
+                alert("Gateway Error. Check your Netlify Function.");
+                btn.disabled = false;
+                btn.innerText = "Place Order";
+            }
+        } else {
+            finalizeOrder({...orderData, payment: "COD"});
+        }
+    };
+
+    async function finalizeOrder(data) {
+        const btn = document.getElementById('submitBtn');
+        btn.disabled = true;
+        btn.innerText = "Saving Order...";
+        try {
+            // FIX: We must use a small timeout for no-cors to ensure delivery
+            fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify(data) });
+            
+            setTimeout(() => {
+                localStorage.removeItem('ark_cart');
+                document.getElementById('checkoutContainer').style.display = 'none';
+                document.getElementById('successMsg').style.display = 'block';
+                window.scrollTo(0,0);
+            }, 800); 
+
+        } catch (err) {
+            alert("Order failed to save.");
+            btn.disabled = false;
+            btn.innerText = "Place Order";
+        }
+    }
+
+    function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.innerText = msg;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    renderCart();
+
+    </script>
+</body>
+</html>

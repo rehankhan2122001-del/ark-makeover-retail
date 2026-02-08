@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A.R.K – Refined Retail</title>
+<link rel="icon" href="product/icon.png">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  /* Added Logo Specific Styling */
+  .nav-logo {
+    height: 45px; /* Adjust height as needed */
+    width: auto;
+    display: block;
+    object-fit: contain;
+  }
+
+  .close-btn{
+    position:absolute;
+    right:14px;
+    top:14px;
+    border:none;
+    background:none;
+    font-size:20px;
+    cursor:pointer;
+    color: #0f0f0f;
+    z-index: 2000;
+  }
+
+:root{
+  --bg:#ffffff;
+  --text:#111;
+  --muted:#666;
+  --card:#f9f9f9;
+  --accent:#c89b63;
+  --dark:#0f0f0f;
+  --shadow:rgba(0,0,0,.12);
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:Inter,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+/* NAVBAR */
+.nav{
+  position:sticky;
+  top:0;
+  z-index:1000;
+  background:#fff;
+  box-shadow:0 2px 10px rgba(0,0,0,.06);
+}
+.nav-inner{
+  max-width:1200px;
+  margin:auto;
+  padding:12px 20px; /* Reduced padding for logo */
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+/* Removed old .brand text styling */
+
+.nav a{
+  margin-left:22px;
+  text-decoration:none;
+  color:var(--text);
+  font-weight:500;
+}
+.nav a:hover{color:var(--accent)}
+
+/* HERO */
+.hero{
+  background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+  url("product/arkrr.png");
+  background-position:center;
+  background-size: cover;
+  color:#fff;
+  padding:110px 20px;
+}
+.hero-inner{
+  max-width:1200px;
+  margin:auto;
+}
+.hero h1{
+  font-size:46px;
+  margin-bottom:10px;
+}
+.hero p{
+  max-width:520px;
+  font-size:18px;
+  opacity:.9;
+}
+.hero button{
+  margin-top:20px;
+  padding:14px 26px;
+  font-size:16px;
+  border:none;
+  border-radius:40px;
+  background:var(--accent);
+  color:#111;
+  font-weight:700;
+  cursor:pointer;
+}
+
+/* CONTAINER */
+.container{
+  max-width:1200px;
+  margin:auto;
+  padding:60px 20px;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:26px;
+}
+
+/* CARD */
+.card{
+  background:var(--card);
+  border-radius:18px;
+  box-shadow:0 8px 22px var(--shadow);
+  padding:16px;
+  text-align:center;
+  transition:.25s;
+  cursor:pointer;
+}
+.card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 0 0 2px var(--accent), 0 12px 30px rgba(0,0,0,.2);
+}
+.card img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  border-radius:14px;
+}
+.price{
+  font-size:18px;
+  font-weight:700;
+  color:var(--accent);
+  margin:10px 0;
+}
+.btn{
+  background:var(--dark);
+  color:#fff;
+  border:none;
+  padding:10px 16px;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:600;
+  margin:4px;
+}
+.btn:hover{
+  background:var(--accent);
+  color:#111;
+}
+
+.section-title{
+  font-size:32px;
+  margin-bottom:6px;
+}
+
+.section-sub{
+  color:var(--muted);
+  margin-bottom:30px;
+  max-width:520px;
+}
+
+/* CART FLOATING BUTTON */
+.cart-btn{
+  position:fixed;
+  right:20px;
+  bottom:30px;
+  background:var(--dark);
+  color:#fff;
+  border:none;
+  padding:14px 22px;
+  border-radius:50px;
+  font-weight:600;
+  cursor:pointer;
+  box-shadow:0 10px 25px rgba(0,0,0,.25);
+  z-index:1000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* MODAL */
+#modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.6);
+  z-index:2000;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+#modal .modal-content{
+  background:#fff;
+  max-width:520px;
+  width:100%;
+  max-height:90vh;
+  overflow-y:auto;
+  padding:24px;
+  border-radius:18px;
+  position:relative;
+  animation:pop .3s ease;
+}
+
+@keyframes pop{
+  from{transform:scale(.86);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+.zoom-img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  transition: transform .4s ease;
+  cursor: zoom-in;
+}
+
+.zoom-img:hover {
+  transform: scale(1.4);
+}
+
+/* HAMBURGER NAV */
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+.hamburger span {
+  width: 28px;
+  height: 3px;
+  background: #111;
+  border-radius: 2px;
+}
+.nav-links {
+  position: absolute;
+  top: 70px;
+  right: 20px;
+  background: #fff;
+  width: 200px;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.15);
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+}
+.nav-links a {
+  padding: 14px 18px;
+  text-decoration: none;
+  color: #111;
+  font-weight: 600;
+  margin-left: 0; /* Reset for mobile menu */
+}
+#nav-toggle:checked + .hamburger + .nav-links {
+  display: flex;
+}
+
+#toast {
+  visibility: hidden; min-width: 250px; background: #111; color: #fff;
+  text-align: center; border-radius: 8px; padding: 16px; position: fixed;
+  z-index: 2000; left: 50%; bottom: 50px; transform: translateX(-50%);
+  border: 1px solid #c89b63;
+}
+#toast.show { visibility: visible; animation: fadein 0.5s, fadeout 0.5s 1.5s; }
+@keyframes fadein { from {bottom: 0; opacity: 0;} to {bottom: 50px; opacity: 1;} }
+@keyframes fadeout { from {bottom: 50px; opacity: 1;} to {bottom: 0; opacity: 0;} }
+
+</style>
+</head>
+
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" style="margin-left:0;">
+      <img src="ARKrr.png" alt="A.R.K Refined Retail" class="nav-logo">
+    </a>
+    
+    <input type="checkbox" id="nav-toggle" hidden>
+    <label for="nav-toggle" class="hamburger">
+      <span></span><span></span><span></span>
+    </label>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="aboutus.html">About Us</a>
+      <a href="contactus.html">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<div id="toast">Item added to cart!</div> 
+
+<section class="hero">
+  <div class="hero-inner">
+    <h1>Premium Care. Refined Style.</h1>
+    <p>Discover luxury hair treatments, cosmetics, and everyday essentials.</p>
+    <button onclick="document.getElementById('shop').scrollIntoView()">Shop Now</button>
+  </div>
+</section>
+
+<div class="container" id="shop">
+  <h2 class="section-title">Best Sellers</h2>
+  <div class="grid" id="bestSellers"></div>
+
+  <h2 class="section-title" style="margin-top: 40px;">Top Selling</h2>
+  <div class="grid" id="topSelling"></div>
+
+  <button class="cart-btn" onclick="window.location.href='Orderpage.html'">
+  🛒 View Cart & Checkout
+</button>
+</div>
+
+<div id="modal">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal()">✕</button>
+    <div style="overflow:hidden; border-radius:14px; margin-bottom:14px; cursor:zoom-in;">
+      <img id="modalImg" class="zoom-img">
+    </div>
+    <h2 id="modalTitle"></h2>
+    <p id="modalDesc" style="color:#555; margin: 10px 0;"></p>
+    <ul id="modalPros" style="padding-left: 20px; color: var(--muted);"></ul>
+    <div class="price" id="modalPrice" style="font-size: 24px;"></div>
+    <button id="modalAddBtn" class="btn" style="width: 100%; padding: 15px; font-size: 16px;">Add to Cart</button>
+  </div>
+</div>
+
+<footer style="background: #000; color: #fff; padding: 60px 20px 30px 20px; font-family: 'Inter', sans-serif; border-top: 1px solid #222;">
+  <div style="max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px;">
+    
+    <div style="text-align: left;">
+      <div style="background: #000000; padding: 12px; display: inline-block; margin-bottom: 20px; box-shadow: 0 4px 15px rgb(0, 0, 0);">
+        <img src="ARKblack.png" width="130" alt="ARK Makeover Salon Logo">
+      </div>
+      <p style="color: #999; line-height: 1.6; font-size: 14px; max-width: 300px;">
+        ARK Makeover: South Delhi's premier destination for luxury beauty. Excellence in Hydra Facials and Bridal artistry for 9+ years.
+      </p>
+    </div>
+
+    <div style="text-align: left;">
+      <h4 style="color: #fff; font-size: 18px; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px;">Quick Links</h4>
+      <nav style="display: flex; flex-direction: column; gap: 12px;">
+        <a href="index.html" style="color: #999; text-decoration: none; font-size: 14px; transition: 0.3s;">Home</a>
+        <a href="services.html" style="color: #999; text-decoration: none; font-size: 14px; transition: 0.3s;">Services & Pricing</a>
+        <a href="gallery.html" style="color: #999; text-decoration: none; font-size: 14px; transition: 0.3s;">Our Work Gallery</a>
+        <a href="aboutus.html" style="color: #999; text-decoration: none; font-size: 14px; transition: 0.3s;">About Us</a>
+        <a href="contactus.html" style="color: #999; text-decoration: none; font-size: 14px; transition: 0.3s;">Contact Us</a>
+      </nav>
+    </div>
+
+    <div style="text-align: left;">
+      <h4 style="color: #fff; font-size: 18px; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px;">Visit Our Studios</h4>
+      <div style="display: flex; flex-direction: column; gap: 15px; color: #999; font-size: 14px;">
+        <p>📍 <strong>Sangam Vihar:</strong> Bandh Road, New Delhi 110062</p>
+        <p>📍 <strong>Tigri:</strong> Tigri T-Point, New Delhi 110062</p>
+        <p>📞 <strong>Book:</strong> +91 8882752567</p>
+        <p>✉️ <strong>Email:</strong> info@arkmakeover.com</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="max-width: 1100px; margin: 50px auto 0; padding-top: 25px; border-top: 1px solid #222; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px;">
+    <div style="display: flex; gap: 20px;">
+      <a href="https://www.instagram.com/a.r.k_makeover?igsh=dm5oZDdjY3poaTJs" style="color: #fff; text-decoration: none; font-size: 14px;">📸 Instagram</a>
+    </div>
+    <p style="color: #555; font-size: 12px; margin: 0;">
+      © 2026 ARK Makeover Salon | Best Unisex Salon in Sangam Vihar & Tigri | All Rights Reserved.
+    </p>
+  </div>
+</footer>
+
+<script>
+let cart = JSON.parse(localStorage.getItem('ark_cart')) || [];
+
+const products = [
+  { name:"Botox Hair Treatment + Shampoo", price:7599, img:"product/Botox.png", desc:"Deep repair hair botox treatment.", pros:["Hydration","Frizz-free"] },
+  { name:"Nano Plastia Hair Treatment + Shampoo", price:12499, img:"product/nanoplastia.png", desc:"Formaldehyde-free smoothing.", pros:["Silky finish","Long lasting"] },
+  { name:"Keratin Hair Treatment", price:8999, img:"product/Keretine.png", desc:"Professional keratin treatment.", pros:["Strengthens hair","Manageability"] },
+  { name:"Magic 4 Step Hair Treatment", price:1999, img:"product/4step.png", desc:"Lightweight serum protection.", pros:["Heat protection","Instant shine"] },
+  { name:"Keretine Treatment Combo + Shampoo", price:7499, img:"product/Kc.png", desc:"Salon-grade styling kit.", pros:["Professional quality","Easy styling"] },
+  { name:"Magic 4 Step Hair Treatment", price:1999, img:"product/4step.png", desc:"Lightweight serum protection.", pros:["Antibacterial","Quick dry"] }
+];
+
+function renderSection(targetId, indexes){
+  const el = document.getElementById(targetId);
+  el.innerHTML = indexes.map(i => {
+    const p = products[i];
+    return `
+      <div class="card" onclick="openModal(${i})">
+        <img src="${p.img}" alt="${p.name}">
+        <h3>${p.name}</h3>
+        <div class="price">₹${p.price}</div>
+        <button class="btn" onclick="event.stopPropagation(); addToCart(${i})">Add to Cart</button>
+      </div>`;
+  }).join("");
+}
+
+function addToCart(index) {
+  const p = products[index];
+  let cart = JSON.parse(localStorage.getItem('ark_cart')) || [];
+  const existing = cart.find(item => item.name === p.name);
+
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({ name: p.name, price: p.price, qty: 1 });
+  }
+
+  localStorage.setItem('ark_cart', JSON.stringify(cart));
+
+  const toast = document.getElementById("toast");
+  toast.innerText = p.name + " added to basket!";
+  toast.className = "show";
+  setTimeout(() => { toast.className = ""; }, 2000);
+
+  updateCartButtonCount();
+}
+
+function updateCartButtonCount() {
+  const cartBtn = document.querySelector('.cart-btn');
+  let cart = JSON.parse(localStorage.getItem('ark_cart')) || [];
+  const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+  
+  if(totalItems > 0) {
+    cartBtn.innerHTML = `🛒 View Cart (${totalItems})`;
+    cartBtn.style.background = "var(--accent)";
+    cartBtn.style.color = "#000";
+  } else {
+    cartBtn.innerHTML = `🛒 View Cart (0)`;
+    cartBtn.style.background = "var(--dark)";
+    cartBtn.style.color = "#fff";
+  }
+}
+
+function openModal(index){
+  const p = products[index];
+  document.getElementById("modalImg").src = p.img;
+  document.getElementById("modalTitle").innerText = p.name;
+  document.getElementById("modalDesc").innerText = p.desc;
+  document.getElementById("modalPrice").innerText = "₹" + p.price.toLocaleString('en-IN');
+  document.getElementById("modalPros").innerHTML = p.pros.map(x => `<li>${x}</li>`).join("");
+  
+  document.getElementById("modalAddBtn").onclick = () => {
+      addToCart(index);
+  };
+  
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal(){ 
+  document.getElementById("modal").style.display = "none"; 
+}
+
+window.onclick = function(event) {
+  if (event.target == document.getElementById("modal")) {
+    closeModal();
+  }
+}
+
+// Init
+renderSection("bestSellers", [0, 2, 3]);
+renderSection("topSelling", [1, 4, 5]);
+updateCartButtonCount(); // Initialize count on load
+</script>
+
+</body>
+</html>

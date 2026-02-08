@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="ARK Makeover is a professional unisex salon in delhi offering bridal makeup, haircuts, facials,
+skincare nails,Feet services, & grooming services and most of the services in Book your makeover today.">
+
+<meta name="keywords" content="unisex salon in CITY, bridal makeup artist in CITY, hair salon CITY, ARK Makeover">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="canonical" href="arkmakeover.com">
+
+<title>ARK Salon | Makeover Unisex [Delhi] </title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  background: #f8f9fa;
+  color: #222;
+}
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 24px;
+}
+h1 {
+  text-align: center;
+  margin-top: 8px;
+  font-size: 28px;
+  font-weight: 700;
+  color: #333;
+}
+h2 {
+  margin: 30px 0 12px;
+  font-size: 22px;
+  font-weight: 600;
+  color: #444;
+}
+
+/* SERVICES */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 18px;
+}
+.menu-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+  cursor: pointer;
+  transition: 0.25s;
+}
+.menu-card:hover {
+  transform: translateY(-4px);
+}
+.menu-card.active {
+  border: 2px solid #c59d5f;
+  background: #fff8f0;
+}
+
+.menu-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.menu-row h4 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+.menu-price {
+  font-weight: 700;
+  color: #c59d5f;
+}
+.menu-time {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #666;
+}
+
+/* CART BUTTON */
+.cart-fab {
+  position: fixed;
+  bottom: 22px;
+  right: 20px;
+  background: #111;
+  color: #fff;
+  border-radius: 40px;
+  padding: 14px 22px;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0,0,0,.25);
+}
+
+/* CART BOX */
+/* Update your existing .cart style */
+.cart {
+  display: none;
+  position: fixed;
+  bottom: 90px;
+  right: 20px;
+  width: 360px;
+  background: #fff;
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.2);
+  max-height: 80vh;
+  overflow-y: auto;
+  /* CHANGE THIS LINE */
+  z-index: 10001; 
+}
+
+.cart h3 {
+  margin-top: 0;
+  font-size: 20px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* CART ITEMS */
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+.cart-item button {
+  border: none;
+  background: none;
+  color: #e74c3c;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+/* TOTAL */
+.total {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  margin: 14px 0;
+  border-top: 1px solid #ddd;
+  padding-top: 12px;
+}
+
+/* FORM */
+.booking-form input, .booking-form label {
+  width: 100%;
+  display: block;
+  margin-bottom: 10px;
+  font-size: 14px;
+  z-index: 5000;
+}
+.booking-form input {
+  padding: 7px;
+  border-radius: 8px;
+  border: 1px solid #bbb;
+  z-index: 5000;
+}
+
+.booking-form label {
+  font-weight: 500;
+  color: #333;
+  z-index: 5000;
+}
+
+.btn {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background: black;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: all 0.3s;
+}
+
+.btn:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+  }
+
+.btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Success Message */
+.success-msg {
+  display: none;
+  background: #d4edda;
+  color: #155724;
+  padding: 15px;
+  border-radius: 8px;
+  margin-top: 15px;
+  text-align: center;
+  font-weight: 500;
+}
+
+.error-msg {
+  display: none;
+  background: #f8d7da;
+  color: #721c24;
+  padding: 15px;
+  border-radius: 8px;
+  margin-top: 15px;
+  text-align: center;
+  font-weight: 500;
+}
+
+  /* HERO SECTION */
+.hero {
+  position: relative;
+  height: 80vh;
+  overflow: hidden;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* SLIDESHOW BACKGROUND */
+.hero-slideshow span {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  animation: heroFade 15s infinite;
+  z-index: 1;
+}
+
+/* SLIDE IMAGES */
+.hero-slideshow span:nth-child(1) {
+  background-image: url("hidra1.png");
+  animation-delay: 0s;
+}
+
+.hero-slideshow span:nth-child(2) {
+  background-image: url("offer2.png");
+  animation-delay: 3s;
+}
+
+.hero-slideshow span:nth-child(3) {
+  background-image: url("offer3.png");
+  animation-delay: 7s;
+}
+
+@keyframes heroFade {
+  0% { opacity: 0; }
+  10% { opacity: 1; }
+  30% { opacity: 1; }
+  40% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* DARK OVERLAY */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  z-index: 2;
+}
+
+/* HERO CONTENT */
+.hero-content {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  max-width: 900px;
+  padding: 0 24px;
+}
+
+.hero-content h1 {
+  font-size: 48px;
+  font-weight: 700;
+}
+
+.hero-content p {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.hero-content button {
+  background: linear-gradient(90deg, #C9A66B, #d4a373);
+  color: #fff;
+  padding: 14px 28px;
+  font-size: 17px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.hero-content button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 5000;
+  background: #fff;
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  height: 38px;
+}
+
+
+.nav-links a {
+  font-size: 15px;
+  font-weight: 600;
+  color: black;
+  text-decoration: none;
+}
+
+.navbar {
+  position: relative;
+}
+
+.nav-links {
+  position: absolute;
+  top: 50px;
+  right: 0;
+  background: #ffffff;
+  flex-direction: column;
+  width: 220px;
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  display: none;
+  z-index: 6000;
+}
+
+.nav-links a {
+  padding: 10px 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: black;
+  text-decoration: none;
+}
+
+.nav-links.active {
+  display: flex;
+}
+
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.hamburger span {
+  width: 26px;
+  height: 3px;
+  background: #000;
+  border-radius: 2px;
+}
+
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+
+.tc-highlight-box {
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 1px; /* Creates the thin border effect */
+    background: linear-gradient(135deg, #e5e0d8 0%, #ffffff 100%);
+    border-radius: 8px;
+}
+
+.tc-card-inner {
+    background: #ffffff;
+    padding: 25px 30px;
+    border-radius: 7px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+}
+
+.tc-main-text {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    font-size: 15px;
+    letter-spacing: 0.3px;
+    color: #4a4a4a;
+}
+
+.tc-highlight {
+    font-weight: 600;
+    position: relative;
+    display: inline-block;
+    padding: 0 4px;
+    /* This creates a soft, classy highlighter effect */
+    background: linear-gradient(180deg, transparent 60%, #f3ebda 60%);
+    color: #1a1a1a;
+}
+
+/* Optional: Adds a very small subtle icon before the text */
+.tc-highlight::before {
+    content: '•';
+    color: #d4af37; /* Classy Gold */
+    margin-right: 8px;
+    font-size: 18px;
+    vertical-align: middle;
+}
+
+.cart-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #f0f0f0;
+    border: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #666;
+    transition: 0.2s;
+    z-index: 10002;
+}
+
+.cart-close:hover {
+    background: #e74c3c;
+    color: white;
+}
+
+/* Ensure the cart has relative positioning for the button */
+.cart {
+    position: fixed;
+    /* ... your existing styles ... */
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+}
+
+
+</style>
+</head>
+
+<body>
+
+
+  <div id="successOverlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(255,255,255,0.98); z-index:20000; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
+    <div id="successPop" style="transform:scale(0); transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);">
+        <img src="ARKfinallogo.png" alt="Logo" style="width: 150px; margin-bottom: 20px;">
+        <h2 style="color: #c59d5f; font-size: 32px; margin: 10px 0;">Booking Successful!</h2>
+        <p style="font-size: 18px; color: #333;">Hello <span id="greetName"></span>,<br>Thank you for choosing ARK Salon. We'll see you soon!</p>
+        <button onclick="closeSuccess()" class="btn" style="width:auto; padding:10px 40px; margin-top:20px;">Great!</button>
+    </div>
+</div>
+
+<style>
+/* Smoothly showing the overlay */
+#successOverlay.show {
+    display: flex !important;
+}
+#successOverlay.show #successPop {
+    transform: scale(1) !important;
+}
+</style>
+
+
+
+
+
+    <!-- NAVIGATION -->
+<header class="site-header">
+  <div class="header-inner">
+    
+    <img src="ARKfinallogo.png" alt="ark salon" class="logo">
+
+    <nav class="navbar">
+  <div class="nav-links" id="navLinks">
+    <a href="index.html" onclick="toggleMenu()"><strong>Home</strong></a>
+    <a href="contactus.html" onclick="toggleMenu()"><strong>Contact Us</strong></a>
+    <a href="gallery.html" onclick="toggleMenu()"><strong>Gallery</strong></a>
+    <a href="aboutus.html" onclick="toggleMenu()"><strong>About Us</strong></a>
+    <a href="product.html" onclick="toggleMenu()"><strong>Products</strong></a>
+  </div>
+
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</nav>
+
+
+  </div>
+</header>
+
+
+</header> 
+
+<div style="position: fixed; top: 80px; left: 50%; transform: translateX(-50%); width: 90%; max-width: 600px; z-index: 9999; padding: 0 10px;">
+  <div style="position: relative;">
+    <input type="text" id="serviceSearch" onkeyup="filterServices()" placeholder="Search for a service..." 
+      style="width: 100%; padding: 12px 45px 12px 20px; border-radius: 30px; border: 1px solid #ddd; 
+      font-size: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); outline: none; background: white; transition: 0.3s; box-sizing: border-box;">
+    <span style="position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-size: 18px; color: #888;">🔍</span>
+  </div>
+</div>
+<div style="margin-top: 80px;"></div>
+
+
+
+<!-- HERO WITH SLIDESHOW -->
+<section id="hero" class="hero">
+
+  <!-- Background slideshow -->
+  <div class="hero-slideshow">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  </div>
+
+</section>
+
+
+
+<div class="container">
+  <h1>Book Your Services</h1>
+
+  <h2>Men's Services</h2>
+  <div class="menu-grid" id="men"></div>
+
+  <h2>Women's Services</h2>
+  <div class="menu-grid" id="women"></div>
+</div>
+
+<button class="cart-fab" onclick="toggleCart()">🛒 <span id="cartCount">0</span></button>
+
+<div class="cart" id="cartBox">
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+    <h3>Your Selection</h3>
+
+  <div id="cart"></div>
+  <div class="total">
+    <span>Total</span>
+    <span id="totalPrice">₹0</span>
+  </div>
+
+  <div class="booking-form">
+    <label for="customerName">Your Name</label>
+    <input type="text" id="customerName" placeholder="Enter your name" required>
+    
+    <label for="phone">Phone Number:</label>
+    <input type="text" id="phone" placeholder="Enter 10-digit number" maxlength="10" required>
+    
+    <label for="email">Email (Optional):</label>
+    <input type="email" id="email" placeholder="Enter your email">
+    
+    <label for="appointment-datetime">Select Date & Time:</label>
+    <input type="datetime-local" id="appointment-datetime" required>
+    
+    <label for="notes">Special Requests (Optional):</label>
+    <input type="text" id="notes" placeholder="Any specific requirements...">
+  </div>
+
+  <button class="btn" id="submitBtn" onclick="submitBooking()">
+    <strong>Confirm Booking</strong>
+  </button>
+  
+  <div class="success-msg" id="successMsg">
+    ✅ Booking submitted successfully! We'll contact you shortly.
+  </div>
+  <div class="error-msg" id="errorMsg">
+    ❌ Something went wrong. Please try again or call us directly.
+  </div>
+</div>
+
+<div class="tc-highlight-box">
+    <div class="tc-card-inner">
+        <p class="tc-main-text">
+            <span class="tc-highlight">Note: T&C applied on every services.</span>
+        </p>
+    </div>
+</div>
+
+<footer style="background: #000; color: #fff; padding: 60px 20px 30px 20px; font-family: 'Inter', sans-serif; border-top: 1px solid #222;">
+  <div style="max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px;">
+    
+    <div style="text-align: left;">
+      <div style="background: #000000; padding: 12px; display: inline-block; margin-bottom: 20px; box-shadow: 0 4px 15px rgb(0, 0, 0);">
+        <img src="ARK.png" width="130" alt="ARK Makeover Salon Logo">
+      </div>
+      <p style="color: #999; line-height: 1.6; font-size: 14px; max-width: 300px;">
+        ARK Makeover: South Delhi's premier destination for luxury beauty. Excellence in Hydra Facials and Bridal artistry for 9+ years.
+      </p>
+    </div>
+
+    <div style="text-align: left;">
+      <h4 style="color: #fff; font-size: 18px; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px;">Quick Links</h4>
+      <nav style="display: flex; flex-direction: column; gap: 12px;">
+        <a href="index.html" style="color: #999; text-decoration: none; font-size: 14px; transition: 0.3s;">Home</a>
+        <a href="services.html" style="color: #999; text-decoration: none; font-size: 14px; transition: 0.3s;">Services & Pricing</a>
+        <a href="gallery.html" style="color: #999; text-decoration: none; font-size: 14px; transition: 0.3s;">Our Work Gallery</a>
+        <a href="aboutus.html" style="color: #999; text-decoration: none; font-size: 14px; transition: 0.3s;">About Us</a>
+        <a href="contactus.html" style="color: #999; text-decoration: none; font-size: 14px; transition: 0.3s;">Contact Us</a>
+      </nav>
+    </div>
+
+    <div style="text-align: left;">
+      <h4 style="color: #fff; font-size: 18px; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px;">Visit Our Studios</h4>
+      <div style="display: flex; flex-direction: column; gap: 15px; color: #999; font-size: 14px;">
+        <p>📍 <strong>Sangam Vihar:</strong> Bandh Road, New Delhi 110062</p>
+        <p>📍 <strong>Tigri:</strong> Tigri T-Point, New Delhi 110062</p>
+        <p>📞 <strong>Book:</strong> +91 8882752567</p>
+        <p>✉️ <strong>Email:</strong> info@arkmakeover.com</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="max-width: 1100px; margin: 50px auto 0; padding-top: 25px; border-top: 1px solid #222; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px;">
+    <div style="display: flex; gap: 20px;">
+      <a href="https://www.instagram.com/a.r.k_makeover?igsh=dm5oZDdjY3poaTJs" style="color: #fff; text-decoration: none; font-size: 14px;">📸 Instagram</a>
+    </div>
+    <p style="color: #555; font-size: 12px; margin: 0;">
+      © 2026 ARK Makeover Salon | Best Unisex Salon in Sangam Vihar & Tigri | All Rights Reserved.
+    </p>
+  </div>
+</footer>
+
+<script>
+
+
+  function toggleCart() {
+  cartBox.style.display = cartBox.style.display === "block" ? "none" : "block";
+}
+
+
+// ------ DATA ------
+const menServices=[
+["Clean Shaving",50,15],["Beard trimming",70,30],["Hair Cut",100,30],["Creative Hair cut",150,30],["Deep Conditioning",150,15],
+["Face Massage",150,10],["Normal D-Tan",150,20],["Fruit Bleach",150,20],["D-Tan with scrub",300,20],
+["Fruit Clean Up",300,30],["Hair Spa",400,45],["Streax Hair Color",400,60],["Matrix Hair Color",500,60],
+["Fruit Facial",500,60],["Loreal Hair Color",600,60],
+["Smoothing",999,120],["Full Highlight",999,90],["Keratin",999,120],
+];
+
+const womenServices=
+[
+["Forehead threading",20,10],
+["Upper lips threading",20,10],
+["Eyebrow threading",30,10],
+["Side lock wax",100,15],
+
+["Face Bleach",150,120],
+["Full Hand D-tan",150,120],
+
+["Hair Cut",200,30],
+["Head wash with Blow dryer",200,30],
+["Oxylife D-tan",200,15],
+["Full Arm Wax with underarm",200,30],
+
+["Streax D-tan",250,15],
+["O-Zone D-tan",250,20],
+["Full face wax",250,25],
+["Sara D-Tan",250,20],
+["Face & Neck blech",250,120],
+
+["Clean Up",300,30],
+
+["Oxy D-tan Clean up",350,30],
+["Rica full hand with underarm",350,30],
+["O3+ D-tan",350,20],
+["Deep Conditioning",350,40],
+["Oil Head Massage",350,10],
+
+["Full leg Wax",400,30],
+["Full Hand Bleach",400,120],
+["Manicure",400,120],
+
+["O-zone clean up",450,30],
+
+["Fruit Facial",500,45],
+["Pedicure",500,120],
+["Oil Head Massage + Wash",500,12],
+["Manicure Pedicure Normal",500,60],
+
+["Normal Hair Spa",600,45],
+["Full Leg's Bleach",600,120],
+["Full Leg's D-tan",600,120],
+
+["O3+ face clean up",700,30],
+["White chocolate Bikni",700,30],
+["fruit facial",700,45],
+["Rica full Leg",700,30],
+
+["Lotus Gold facial",800,60],
+["Anti Acne Treatment",800,60],
+["Loreal Hair Spa",800,45],
+["Anti Dandruff Treatment",800,60],
+
+["Oxylife Facial",900,60],
+
+["Streax Brightining Facial",1000,45],
+["Lotus Diamond facial",1000,60],
+["Lotus Pearl facial",1000,60],
+["Rica bikni wax",1000,30],
+["Plex mask hairspa",1000,45],
+["Sara Manicure Pedicure ",1000,45],
+["Nailo Art + Extention",1000,45],
+["Gel Nail Paint",1000,45],
+
+["Blossom kochher",1300,60],
+
+["O3+ Brighting 4-step facial",1500,60],
+["Full body Wax - White chocolate",1500,60],
+["Full Body Bleach",1500,120],
+["Hydra Facial T&C ",1500,45],
+["O3+ Manicure Pedicure ",1500,45],
+
+["Global Hair Color Matrix",1700,60],
+
+["Hair Botox Shoulder length",2000,180],
+["Global Hair Color Loreal",2000,60],
+["Smoothing shoulder length",2000,210],
+["Keratin Shoulder length",2000,150],
+
+["Nano plastia Shoulder length",2500,180],
+
+["O3+ Bridal 10 step facial, O3+ Dtan - compilimentary",3000,90],
+["Full Body Polishing",3000,120],
+["Rica Full Body Massage",3000,120],
+["Full Body Oil Massage",3000,120]
+];
+
+// Google Apps Script Web App URL - REPLACE THIS WITH YOUR DEPLOYED URL
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxpwXY3wmkeqkmT6aqKR0EgPLgBK-jnKeeoFX3ImgfKiTE4KI6E-RXdPfZWZzcuPTcp5Q/exec';
+
+let cart = [];
+
+function renderServices(list, id) {
+  document.getElementById(id).innerHTML = list.map(s => `
+    <div class="menu-card" onclick="addToCart('${s[0]}',${s[1]},this)">
+      <div class="menu-row">
+        <h4>${s[0]}</h4>
+        <span class="menu-price">₹${s[1]}</span>
+      </div>
+      <div class="menu-time">${s[2]} min</div>
+    </div>
+  `).join("");
+}
+renderServices(menServices, "men");
+renderServices(womenServices, "women");
+
+function addToCart(name, price, el) {
+  const item = cart.find(i => i.name === name);
+  if (item) {
+    item.qty++;
+  } else {
+    cart.push({ name, price, qty: 1 });
+    // This ensures ONLY the clicked card gets the active class immediately
+    el.classList.add("active");
+  }
+  renderCart();
+}
+
+function renderCart() {
+  let total = 0;
+  document.getElementById("cart").innerHTML = cart.map((i, idx) => {
+    total += i.price*i.qty;
+    return `<div class="cart-item">${i.name} × ${i.qty} <button onclick="removeFromCart(${idx})">❌</button></div>`;
+  }).join("");
+  totalPrice.textContent = "₹" + total;
+  cartCount.textContent = cart.reduce((sum, item) => sum + item.qty, 0);
+}
+
+function removeFromCart(index) {
+  const item = cart[index];
+
+  if (item.qty > 1) {
+    item.qty--;
+  } else {
+    cart.splice(index, 1);
+  }
+
+  document.querySelectorAll(".menu-card").forEach(c => c.classList.remove("active"));
+
+  cart.forEach(i => {
+    document.querySelectorAll(".menu-card").forEach(c => {
+      if (c.innerText.includes(i.name)) c.classList.add("active");
+    });
+  });
+
+  renderCart();
+}
+
+
+function toggleCart() {
+  cartBox.style.display = cartBox.style.display === "block" ? "none" : "block";
+}
+
+async function submitBooking() {
+  if (!cart.length) {
+    alert("Choose services first!");
+    return;
+  }
+
+  const name = document.getElementById("customerName").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const dateTime = document.getElementById("appointment-datetime").value;
+  const notes = document.getElementById("notes").value.trim();
+
+  if (!name || !phone || !dateTime) {
+    alert("Please fill all required fields (Name, Phone, Date & Time).");
+    return;
+  }
+
+  if (phone.length !== 10) {
+    alert("Please enter a valid 10-digit phone number.");
+    return;
+  }
+
+
+
+  const submitBtn = document.getElementById("submitBtn");
+  submitBtn.disabled = true;
+  submitBtn.innerHTML = "<strong>Submitting...</strong>";
+
+  const servicesList = cart.map(i => `${i.name} (x${i.qty}) - ₹${i.price*i.qty}`).join(", ");
+  const totalAmount = cart.reduce((t,i) => t + i.price*i.qty, 0);
+
+  const formData = {
+    name: name,
+    phone: phone,
+    email: email || "N/A",
+    datetime: dateTime,
+    services: servicesList,
+    total: totalAmount,
+    notes: notes || "None",
+    timestamp: new Date().toISOString()
+  };
+
+ try {
+    const response = await fetch(SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(formData)
+    });
+
+    // 1. Prepare Greeting
+    document.getElementById("greetName").innerText = name; 
+    
+    // 2. Trigger Animation Overlay
+    document.getElementById("successOverlay").classList.add("show");
+    
+    // 3. Reset Form & UI
+    cart = [];
+    renderCart();
+    document.querySelectorAll(".menu-card").forEach(c => c.classList.remove("active"));
+    document.getElementById("customerName").value = "";
+    document.getElementById("phone").value = "";
+    document.getElementById("email").value = "";
+    document.getElementById("appointment-datetime").value = "";
+    document.getElementById("notes").value = "";
+    
+    // 4. Hide the slide-out cart panel
+    toggleCart(); 
+
+  } catch (error) {
+    console.error("Error:", error);
+    document.getElementById("errorMsg").style.display = "block";
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.innerHTML = "<strong>Confirm Booking</strong>";
+  }
+}
+
+const phoneInput = document.getElementById("phone");
+
+phoneInput.addEventListener("input", () => {
+  phoneInput.value = phoneInput.value.replace(/\D/g, "");
+
+  if (phoneInput.value.length > 10) {
+    phoneInput.value = phoneInput.value.slice(0, 10);
+  }
+});
+
+const dateTimeInput = document.getElementById("appointment-datetime");
+
+function setMinDateTime() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  const hours = String(now.getHours()).padStart(2, "0");
+  const minutes = String(now.getMinutes()).padStart(2, "0");
+
+  dateTimeInput.min = `${year}-${month}-${day}T${hours}:${minutes}`;
+}
+
+setMinDateTime();
+
+function toggleMenu() {
+  document.getElementById("navLinks").classList.toggle("active");
+}
+
+function filterServices() {
+  const query = document.getElementById('serviceSearch').value.toLowerCase();
+  
+  // Filter Men's Services
+  const filteredMen = menServices.filter(s => s[0].toLowerCase().includes(query));
+  renderServices(filteredMen, "men");
+
+  // Filter Women's Services
+  const filteredWomen = womenServices.filter(s => s[0].toLowerCase().includes(query));
+  renderServices(filteredWomen, "women");
+
+  // Re-apply "active" class to items already in cart after re-rendering
+  cart.forEach(i => {
+    document.querySelectorAll(".menu-card").forEach(c => {
+      if (c.querySelector('h4').innerText === i.name) {
+        c.classList.add("active");
+      }
+    });
+  });
+
+  // Optional: Hide headers if no results found
+  document.getElementById('men').previousElementSibling.style.display = filteredMen.length ? "block" : "none";
+  document.getElementById('women').previousElementSibling.style.display = filteredWomen.length ? "block" : "none";
+}
+
+function closeSuccess() {
+    document.getElementById("successOverlay").classList.remove("show");
+}
+
+</script>
+</body>
+</html>

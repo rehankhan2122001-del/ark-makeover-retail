@@ -1,0 +1,761 @@
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="geo.region" content="IN-DL"/>
+  <meta name="geo.placename" content="New Delhi"/>
+  
+  <meta name="google-site-verification" content="TTubwSemsM5lnatx_sxRqlKN7y_hlLBl0dRp_1-C_Zk" />
+
+  <title>ARK Makeover | Best Unisex Salon in Sangam Vihar & Tigri | Hydra Facial & Bridal</title>
+  <meta name="description" content="ARK Makeover: Top-rated unisex salon in Sangam Vihar & Tigri. Specializing in trending Hydra Facials, Soft Glam Bridal Makeup, and expert Hair Styling. 9+ years of excellence. Book your glow-up today!">
+  <meta name="keywords" content="Best unisex salon Sangam Vihar, Hydra Facial Sangam Vihar, Bridal Makeup Artist Tigri, Hair Salon in South Delhi, ARK Makeover Salon, Hair Botox treatment Delhi, Top Beauty Parlour Sangam Vihar, Party Makeup Tigri">
+  
+  <meta property="og:title" content="ARK Makeover | Luxury Unisex Salon in Sangam Vihar">
+  <meta property="og:description" content="Experience premium beauty services: Hydra Facials, Bridal Makeovers, and Professional Hair Care at ARK Makeover.">
+  <meta property="og:image" content="https://arkmakeover.com/ARKfinallogo.png">
+  <meta property="og:url" content="https://arkmakeover.com/">
+  <meta property="og:type" content="website">
+
+  <link rel="icon" type="image/png" href="frame8.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background: linear-gradient(to bottom right, #fdfdfd, #f3f3f3);
+      color: #222;
+    	transition: background-color 0.7s, color 0.5s;
+    }
+
+    body.dark-mode{
+      background-color: black;
+      color: white;
+    }
+
+    
+  #toggle-mode {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #111;
+  color: #fff;
+  border: none;
+  font-size: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  top: 20px;
+  right: 90%;
+  transition: background 0.3s, color 0.3s;
+  z-index: 1000;
+}
+
+#toggle-mode:hover {
+  background: #fff;
+  color: #111;
+  border: 1px solid #111;
+}
+
+    .container {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 1rem;
+    }
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      margin-bottom: 2rem;
+    }
+    h1, h2 {
+      font-family: Georgia, serif;
+    }
+    .steps {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+    .step {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 10px;
+      font-weight: bold;
+      background: #ddd;
+      color: #666;
+    }
+    .step.active {
+      background: #222;
+      color: #fff;
+    }
+    .service-card {
+      border: 2px solid #ddd;
+      padding: 1rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .service-card.active {
+      border-color: #222;
+      background: #f9f9f9;
+    }
+    .grid {
+      display: grid;
+      gap: 1rem;
+    }
+    .grid-2 {
+      grid-template-columns: repeat(2,1fr);
+    }
+    button {
+      padding: 0.75rem 1.5rem;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .btn-primary {
+      background: #222;
+      color: white;
+    }
+
+/* 🌙 Dark Mode Fixes for Booking Section */
+body.dark-mode .card {
+  background: #1e1e1e;
+  color: #f1f1f1;
+  border: 1px solid #333;
+}
+
+body.dark-mode .service-card {
+  background: #2a2a2a;
+  border: 2px solid #444;
+  color: #f1f1f1;
+}
+body.dark-mode .service-card.active {
+  background: #333;
+  border-color: #fff;
+}
+
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+  background: #2a2a2a;
+  color: #f1f1f1;
+  border: 1px solid #555;
+}
+
+body.dark-mode .time-slot,
+body.dark-mode .location-slot {
+  background: #2a2a2a;
+  border: 1px solid #555;
+  color: #f1f1f1;
+}
+body.dark-mode .time-slot.active,
+body.dark-mode .location-slot.active {
+  background: #fff;
+  color: #111;
+  border-color: #fff;
+}
+
+body.dark-mode .summary {
+  background: #2a2a2a;
+  color: #f1f1f1;
+  border: 1px solid #444;
+}
+
+body.dark-mode .btn-primary {
+  background: #fff;
+  color: #111;
+}
+body.dark-mode .btn-outline {
+  border: 2px solid #fff;
+  color: #fff;
+  background: transparent;
+}
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #222;
+      color: #222;
+    }
+    .time-slot {
+      border: 1px solid #ccc;
+      padding: 0.5rem;
+      border-radius: 6px;
+      cursor: pointer;
+      text-align: center;
+    }
+    .time-slot.active {
+      background: #222;
+      color: white;
+      border-color: #222;
+    }
+    .location-slot {
+      border: 1px solid #ccc;
+      padding: 0.5rem;
+      border-radius: 6px;
+      cursor: pointer;
+      text-align: center;
+    }
+    .location-slot.active {
+      background: #222;
+      color: white;
+      border-color: #222;
+    }
+    .summary {
+      background: #f9f9f9;
+      padding: 1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+    .hidden { display: none; }
+    input, textarea, select {
+      width: 100%;
+      padding: 0.5rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      margin-top: 0.25rem;
+    }
+    :root {
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#9aa4b2;
+      --accent:#d4a373;
+      --glass: rgba(255,255,255,0.04);
+      --radius:16px;
+      --max:1100px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body {
+      font-family: Inter, system-ui, Segoe UI, Roboto, Arial;
+      background:#fff;
+      color:#111;
+      border-radius: 100%;
+    }
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* header */
+    header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    header img {
+      margin-bottom: 15px;
+    }
+    nav {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    nav a {
+      text-decoration: none;
+      color:#111;
+      font-weight: 600;
+      padding: 8px;
+    }
+
+    .cta {
+      background:#111;
+      color:#fff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+
+    /* --- Mobile Navigation --- */
+.menu-toggle {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  color: #111;
+}
+
+/* When screen is small */
+@media (max-width: 768px) {
+  /* Only target the nav inside the header */
+  header nav {
+    display: none;
+    flex-direction: column;
+    background: #222;
+    position: absolute;
+    top: 70px;
+    right: 20px;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    z-index: 1000; /* Ensures it stays above other content */
+  }
+
+  header nav a {
+    color: #fff;
+    padding: 8px 0;
+  }
+
+  header nav.active {
+    display: flex;
+}
+
+  .menu-toggle {
+    display: block;
+    position: absolute;
+    top: 25px;
+    right: 25px;
+  }
+}
+
+    /* stats section */
+    .stats{padding:60px 0;text-align:center}
+    .stats h2{font-size:36px;margin-bottom:16px}
+    .stats p{max-width:720px;margin:0 auto 20px;color:#444;line-height:1.6}
+    .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px;margin:30px 0}
+    .stat{display:flex;flex-direction:column;align-items:center;gap:8px}
+    .stat-icon{font-size:36px;background:#111;color:#fff;width:60px;height:60px;display:flex;align-items:center;justify-content:center;border-radius:50%}
+    .stat strong{font-size:24px}
+    .btn{background:#111;color:#fff;padding:12px 20px;border:none;border-radius:8px;font-weight:600;text-decoration:none;cursor:pointer}
+
+    /* team page */
+    .team{padding:60px 0;text-align:center}
+    .team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:30px}
+    .member{background:#f7f7f7;padding:20px;border-radius:12px}
+    .member img{width:100%;border-radius:12px;height:260px;object-fit:cover}
+    .stars{color:#f5a623;margin:8px 0}
+    * {box-sizing: border-box;}
+    body {margin:0; font-family: Arial, sans-serif;}
+
+.slideshow-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.slide {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.slide img {
+  max-width: 100%;
+  max-height: 80vh;     /* keeps banners balanced on all screens */
+  object-fit: contain; /* ⭐ shows FULL banner */
+  display: block;
+  margin: auto;
+  border-radius: 20px;
+}
+    .prev { left: 15px; }
+    .next { right: 15px; }
+
+    /* Dots */
+    .dots {
+      text-align: center;
+      margin-top: 10px;
+    }
+    .dot {
+      height: 5px;
+      width: 16px;
+      margin: none;
+      display: inline-block;
+      background: #bbb;
+      cursor: pointer;
+    }
+
+    body.dark-mode .card {
+  background: #1e1e1e;
+  color: #f1f1f1;
+  box-shadow: 0 4px 15px rgba(255,255,255,0.1);
+}
+
+body.dark-mode nav a {
+  color: #fff;
+}
+
+body.dark-mode .btn-primary {
+  background: #fff;
+  color: #111;
+}
+
+
+    .active { background: #333; }
+
+
+   footer{margin-top:48px;padding:20px;text-align:center;color:var(--muted);font-size:14px}
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img id="logo" src="ARKfinallogo.png" width="160">
+      <div class="menu-toggle" id="menuToggle">☰</div>
+      <nav id="navMenu">
+        <a href="index.html"><strong>Home</strong></a>
+        <a href="services.html"><strong>BOOK NOW</strong></a>
+        <a href="gallery.html"><strong>Gallery</strong></a>
+        <a href="aboutus.html"><strong>About Us</strong></a>
+        <a href="contactus.html"><strong>Contact</strong></a>
+        <a href="product.html"><strong>Products</strong></a>
+      </nav>
+    </header>
+  </div>
+
+  <div class="slide fade">
+    <img src="hidra1.png" alt="Advanced Hydra Facial Treatment at ARK Makeover Sangam Vihar">
+  </div>
+
+  <div class="slide fade">
+    <img src="offer2.png" alt="Best Bridal Makeup Deals in Tigri T-Point Delhi">
+  </div>
+
+  <div class="slide fade">
+    <img src="offer3.png" alt="Premium Hair Styling and Grooming Services ARK Makeover">
+  </div>
+
+<!-- Dots -->
+<div class="dots">
+  <span class="dot" onclick="currentSlide(1)"></span> 
+  <span class="dot" onclick="currentSlide(2)"></span> 
+  <span class="dot" onclick="currentSlide(3)"></span> 
+</div>
+
+  <!-- Stats Section -->
+  <div class="wrap">
+    <section class="stats" id="stats">
+      <h1>ARK Makeover: The Best Unisex Salon in Sangam Vihar</h1>
+      <p>For over a decade, <strong>A,R,K MakeOver Salon</strong> has been the epitome of elegance and sophistication in beauty services.</p>
+      <div class="stats-grid">
+        <div class="stat"><div class="stat-icon">🏅</div><strong>9+</strong><span>Years Excellence</span></div>
+        <div class="stat"><div class="stat-icon">👥</div><strong>2000+</strong><span>Happy Clients</span></div>
+        <div class="stat"><div class="stat-icon">⏰</div><strong>98%</strong><span>On-Time Service</span></div>
+        <div class="stat"><div class="stat-icon">❤️</div><strong>99%</strong><span>Satisfaction Rate</span></div>
+      </div>
+      <a href="services.html" class="btn">BOOK NOW</a>
+    </section>
+  </div>
+
+  <script>
+    const toggle = document.getElementById("menuToggle");
+    const navMenu = document.getElementById("navMenu");
+    toggle.addEventListener("click", () => {
+      navMenu.classList.toggle("active");
+    });
+  </script>
+<div class="container">
+    <img src="ARKfinallogo.png" alt="Ark Makeover Logo" style="display:block;margin:0 auto 1rem auto;" width="150">
+    <div class="steps">
+      <div class="step active" id="step-indicator-1">1</div>
+      <div class="step" id="step-indicator-2">2</div>
+      <div class="step" id="step-indicator-3">3</div>
+    </div>
+
+    <!-- Step 1 -->
+    <div class="card step-page" id="step-1">
+      <h2>Quick Book Service</h2>
+      <div class="grid grid-2" id="service-options"></div>
+      <div style="margin-top:1.5rem;text-align:right;">
+        <button class="btn-primary" id="next-1" disabled>Continue</button>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="card step-page hidden" id="step-2">
+      <h2>Choose Date & Time</h2>
+      <div class="grid grid-2">
+        <div>
+          <label>Select Date</label>
+          <input type="date" id="date" min="">
+        </div>
+        <div>
+          <label>Select Time</label>
+          <div class="grid grid-2" id="time-slots"></div>
+        </div>
+      </div>
+      <div>
+        <label>Select Location</label>
+        <div class="grid grid-2" id="location-slots"></div>
+      </div>
+      <div style="margin-top:1.5rem;display:flex;justify-content:space-between;">
+        <button class="btn-outline" id="back-2">Back</button>
+        <button class="btn-primary" id="next-2" disabled>Continue</button>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="card step-page hidden" id="step-3">
+      <h2>Your Information</h2>
+      <form id="booking-form">
+        <div class="grid grid-2">
+          <div>
+            <label>First Name</label>
+            <input type="text" id="firstName" required>
+          </div>
+          <div>
+            <label>Last Name</label>
+            <input type="text" id="lastName" required>
+          </div>
+        </div>
+        <div class="grid grid-2">
+          <div>
+            <label>Email (Optional)</label>
+            <input type="email" id="email">
+          </div>
+          <div>
+           <label>Phone</label>
+<input type="tel" id="phone" maxlength="10" pattern="[0-9]{10}" required>
+          </div>
+        </div>
+        <div>
+          <label>Notes (optional)</label>
+          <textarea id="notes" rows="3"></textarea>
+        </div>
+        <div class="summary" id="summary"></div>
+        <div style="margin-top:1.5rem;display:flex;justify-content:space-between;">
+          <button type="button" class="btn-outline" id="back-3">Back</button>
+          <button type="submit" class="btn-primary">Confirm Booking</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Confirmation -->
+    <div class="card hidden" id="confirmation">
+      <h2>Booking Confirmed!</h2>
+      <p>Thank you for choosing ARK makeover salon. We'll send you a confirmation email / whatsapp shortly.</p>
+      <div class="summary" id="confirm-summary"></div>
+      <button class="btn-primary" onclick="window.location.reload()">Return Home</button>
+    </div>
+  </div>
+
+<footer style="background: #000; color: #fff; padding: 60px 20px 30px 20px; font-family: 'Inter', sans-serif; border-top: 1px solid #222;">
+  <div style="max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px;">
+    
+    <div style="text-align: left;">
+      <div style="background: #000000; padding: 12px; display: inline-block; margin-bottom: 20px; box-shadow: 0 4px 15px rgb(0, 0, 0);">
+        <img src="ARK.png" width="130" alt="ARK Makeover Salon Logo">
+      </div>
+      <p style="color: #999; line-height: 1.6; font-size: 14px; max-width: 300px;">
+        ARK Makeover: South Delhi's premier destination for luxury beauty. Excellence in Hydra Facials and Bridal artistry for 9+ years.
+      </p>
+    </div>
+
+    <div style="text-align: left;">
+      <h4 style="color: #fff; font-size: 18px; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px;">Quick Links</h4>
+      <nav style="display: flex; flex-direction: column; gap: 12px;">
+        <a href="index.html" style="color: #999; text-decoration: none; font-size: 14px; transition: 0.3s;">Home</a>
+        <a href="services.html" style="color: #999; text-decoration: none; font-size: 14px; transition: 0.3s;">Services & Pricing</a>
+        <a href="gallery.html" style="color: #999; text-decoration: none; font-size: 14px; transition: 0.3s;">Our Work Gallery</a>
+        <a href="aboutus.html" style="color: #999; text-decoration: none; font-size: 14px; transition: 0.3s;">About Us</a>
+        <a href="contactus.html" style="color: #999; text-decoration: none; font-size: 14px; transition: 0.3s;">Contact Us</a>
+      </nav>
+    </div>
+
+    <div style="text-align: left;">
+      <h4 style="color: #fff; font-size: 18px; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px;">Visit Our Studios</h4>
+      <div style="display: flex; flex-direction: column; gap: 15px; color: #999; font-size: 14px;">
+        <p>📍 <strong>Sangam Vihar:</strong> Bandh Road, New Delhi 110062</p>
+        <p>📍 <strong>Tigri:</strong> Tigri T-Point, New Delhi 110062</p>
+        <p>📞 <strong>Book:</strong> +91 8882752567</p>
+        <p>✉️ <strong>Email:</strong> info@arkmakeover.com</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="max-width: 1100px; margin: 50px auto 0; padding-top: 25px; border-top: 1px solid #222; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px;">
+    <div style="display: flex; gap: 20px;">
+      <a href="https://www.instagram.com/a.r.k_makeover?igsh=dm5oZDdjY3poaTJs" style="color: #fff; text-decoration: none; font-size: 14px;">📸 Instagram</a>
+    </div>
+    <p style="color: #555; font-size: 12px; margin: 0;">
+      © 2026 ARK Makeover Salon | Best Unisex Salon in Sangam Vihar & Tigri | All Rights Reserved.
+    </p>
+  </div>
+</footer>
+
+  <script>
+// Data
+const services = [
+  { id: "Group Hair Style T&C", name: "Hair Styling T&C", duration: "35 min", price: "₹350" },
+  { id: "Hydra facial T&C", name: "Hydra facial T&C", duration: "30-35 min", price: "₹1,500" },
+  { id: "Hair Color T&C", name: "Hair Color T&C", duration: "60 min", price: "₹1,700" },
+  { id: "HD Party Make Up T&C", name: "HD Party Make Up T&C", duration: "75 min", price: "₹4,500"},
+  { id: "HD Bridal Make Up T&C", name: "HD Bridal Make Up T&C", duration: "150 min", price: "₹12,000" },
+  { id: "HD Engagement Make UP T&C", name: "HD Engagement Make UP T&C", duration: "75 min", price: "₹6,000" },
+];
+
+const timeSlots = [
+  "9:00 AM","10:00 AM","11:00 AM","12:00 PM",
+  "1:00 PM","2:00 PM","3:00 PM","4:00 PM","5:00 PM","6:00 PM","7:00 PM","8:00 PM"
+];
+
+const locations = [
+  { id: "bandh", name: "Sangam Vihar Bandh Salon" },
+  { id: "tigri", name: "Tigri T-Point Salon" },
+];
+
+let selectedService = null;
+let selectedDate = null;
+let selectedTime = null;
+let selectedLocation = null;
+
+// Render services
+const serviceContainer = document.getElementById("service-options");
+services.forEach(s => {
+  const div = document.createElement("div");
+  div.className = "service-card";
+  div.innerHTML = `<strong>${s.name}</strong><br>${s.duration} • ${s.price}`;
+  div.onclick = () => {
+    document.querySelectorAll(".service-card").forEach(el => el.classList.remove("active"));
+    div.classList.add("active");
+    selectedService = s;
+    document.getElementById("next-1").disabled = false;
+  };
+  serviceContainer.appendChild(div);
+});
+
+// Render time slots
+const timeContainer = document.getElementById("time-slots");
+timeSlots.forEach(t => {
+  const btn = document.createElement("div");
+  btn.className = "time-slot";
+  btn.textContent = t;
+  btn.onclick = () => {
+    document.querySelectorAll(".time-slot").forEach(el => el.classList.remove("active"));
+    btn.classList.add("active");
+    selectedTime = t;
+    checkStep2();
+  };
+  timeContainer.appendChild(btn);
+});
+
+// Render location slots
+const locationContainer = document.getElementById("location-slots");
+locations.forEach(loc => {
+  const btn = document.createElement("div");
+  btn.className = "location-slot";
+  btn.textContent = loc.name;
+  btn.onclick = () => {
+    document.querySelectorAll(".location-slot").forEach(el => el.classList.remove("active"));
+    btn.classList.add("active"); // ✅ fixed typo here
+    selectedLocation = loc;
+    checkStep2();
+  };
+  locationContainer.appendChild(btn);
+});
+
+// Date min = today
+const today = new Date().toISOString().split("T")[0];
+document.getElementById("date").min = today;
+document.getElementById("date").onchange = e => {
+  selectedDate = e.target.value;
+  checkStep2();
+};
+
+// Enable next button if all three selections made
+function checkStep2() {
+  document.getElementById("next-2").disabled = !(selectedDate && selectedTime && selectedLocation);
+}
+
+// Navigation
+function showStep(n) {
+  document.querySelectorAll(".step-page").forEach(el => el.classList.add("hidden"));
+  document.getElementById("step-" + n)?.classList.remove("hidden");
+  [1, 2, 3].forEach(i => {
+    document.getElementById("step-indicator-" + i).classList.toggle("active", i <= n);
+  });
+}
+
+document.getElementById("next-1").onclick = () => showStep(2);
+document.getElementById("back-2").onclick = () => showStep(1);
+document.getElementById("next-2").onclick = () => {
+  const summary = document.getElementById("summary");
+  summary.innerHTML = `
+    <p><strong>Service:</strong> ${selectedService.name}</p>
+    <p><strong>Date:</strong> ${selectedDate}</p>
+    <p><strong>Time:</strong> ${selectedTime}</p>
+    <p><strong>Duration:</strong> ${selectedService.duration}</p>
+    <p><strong>Location:</strong> ${selectedLocation.name}</p>
+    <hr><p><strong>Total:</strong> ${selectedService.price}</p>
+  `;
+  showStep(3);
+};
+document.getElementById("back-3").onclick = () => showStep(2);
+
+// Submit booking (WhatsApp)
+document.getElementById("booking-form").onsubmit = e => {
+  e.preventDefault();
+
+  const whatsappNumber = "918882752567"; // Replace with your WhatsApp number
+  const firstName = document.getElementById("firstName").value;
+  const phone = document.getElementById("phone").value;
+
+  const message = `New Booking from Website:
+  Name: ${firstName}
+  Phone: ${phone}
+  Service: ${selectedService.name}
+  Date: ${selectedDate}
+  Time: ${selectedTime}
+  Location: ${selectedLocation.name}
+  Total: ${selectedService.price}`;
+
+  const encodedMessage = encodeURIComponent(message);
+  window.open(`https://wa.me/${whatsappNumber}?text=${encodedMessage}`, "_blank");
+
+  // Show confirmation
+  const confirmBox = document.getElementById("confirmation");
+  confirmBox.classList.remove("hidden");
+  document.querySelectorAll(".step-page").forEach(el => el.classList.add("hidden"));
+  document.querySelector(".steps").classList.add("hidden");
+  document.getElementById("confirm-summary").innerHTML = `
+    <p><strong>Service:</strong> ${selectedService.name}</p>
+    <p><strong>Date:</strong> ${selectedDate}</p>
+    <p><strong>Time:</strong> ${selectedTime}</p>
+    <p><strong>Location:</strong> ${selectedLocation.name}</p>
+    <p><strong>Total:</strong> ${selectedService.price}</p>
+    
+  `;
+};
+let slideIndex = 1;
+showSlides(slideIndex);
+
+// Next/previous controls
+function plusSlides(n) {
+  showSlides(slideIndex += n);
+}
+
+// Thumbnail controls
+function currentSlide(n) {
+  showSlides(slideIndex = n);
+}
+
+function showSlides(n) {
+  let i;
+  let slides = document.getElementsByClassName("slide");
+  let dots = document.getElementsByClassName("dot");
+  if (n > slides.length) {slideIndex = 1}    
+  if (n < 1) {slideIndex = slides.length}
+  for (i = 0; i < slides.length; i++) {
+    slides[i].style.display = "none";  
+  }
+  for (i = 0; i < dots.length; i++) {
+    dots[i].className = dots[i].className.replace(" active", "");
+  }
+  slides[slideIndex-1].style.display = "block";  
+  dots[slideIndex-1].className += " active";
+}
+
+// Auto play slideshow
+setInterval(() => { plusSlides(1); }, 2500); // Change image every 6s
+  </script>
+</body>
+</html>
